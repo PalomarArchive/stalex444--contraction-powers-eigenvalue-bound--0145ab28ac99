@@ -1,0 +1,315 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+# Review status: self-assessed by the author. New entry (not a version of a
+# registered one). Lean 4.35.0-rc2 / Mathlib 065356127b1d.
+
+project:
+  name: "Norms of powers of a contraction with given spectrum: an explicit bound"
+  description: >-
+    We formalize an explicit upper bound for the norm of the n-th power of a
+    contraction on n-dimensional complex Hilbert space in terms of its
+    eigenvalues. If T is an n x n complex matrix with operator norm at most 1
+    and l_1, ..., l_n are its eigenvalues counted with algebraic
+    multiplicity, then ||T^n||^2 <= 1 - prod_{i,j} (1 - conj(l_i) l_j), and
+    the product equals det(1 - conj(T) (x) T) (Kronecker product). The bound
+    holds for every contraction, with no diagonalizability or
+    distinct-eigenvalue hypothesis, and it is attained for every n >= 2 on
+    every spectrum {a, 0, ..., 0} with |a| <= 1 by an explicit weighted
+    shift. A corollary is ||T^n|| <= n r when every eigenvalue has modulus
+    at most r. To our knowledge the explicit bound is new: it is not stated
+    in Ptak (1979), Young (1979), Ptak-Young (1980) or Badea-Renard (2024).
+    It can also be derived from Young (1979), equations (21), (22), (25), (28),
+    via sigma_min(W) >= |det W| for a contraction W. The formal proof is
+    independent of that route: the Cauchy determinant, a Loewner bound
+    between the Vandermonde Gramian and the Cauchy (Szego-kernel) Gramian,
+    the Schur product theorem, and then perturbation and continuity for
+    repeated eigenvalues. The Cauchy determinant itself, over any field, is
+    a supporting compared statement.
+  authors:
+    - "Stephanie Alexander"
+  license: "MIT"
+  responsible_maintainers:
+    - "Stephanie Alexander"
+
+classification:
+  arxiv: ["math.FA", "math.NA"]
+  msc2020: ["15A60", "15A42", "47A30", "15A15"]
+
+sources:
+  - title: "Norms of powers of matrices with constrained spectra"
+    authors: ["N. J. Young"]
+    id: "Linear Algebra and its Applications 23 (1979), 227-244; equations (21), (22), (25), (28); Theorems 1-4"
+    type: "paper"
+    location: "https://doi.org/10.1016/0024-3795(79)90105-8"
+    relationship: "background"
+    note: >-
+      Young bounds ||A^n|| for a contraction A asymptotically in terms of all
+      the roots of an annihilating polynomial (Theorem 1), in terms of the
+      spectral radius (Corollary to Theorem 1, Theorems 2-3), and explicitly
+      in terms of all the eigenvalues (Theorem 4). The bound formalized here
+      is not stated in the paper. It can also be derived from the paper's
+      displayed identities: by (21) and (22) the extremal value is
+      1 - ||W^{-1}||^{-2} for a contraction W, by (25) and the triangular
+      factorization (28) |det W|^2 = prod_{i,j} (1 - conj(l_i) l_j), and
+      sigma_min(W) >= |det W| for a contraction W. Young does not take that
+      step. The proof here does not use this route. On every sampled spectrum
+      except {a, 0, ..., 0}, where both are exact, the bound here was smaller
+      than Young's Theorem 4 (numerical observation, not proved). Near the
+      unit circle the bound here behaves like 1 - (1 - r^2)^(n^2), while the
+      sharp order is 1 - Theta((1 - r)^(2n - 1)) (Theorem 2); Young's
+      spectral-radius bound (7) of Theorem 3 can be smaller there (n = 4, all
+      eigenvalues 0.7: 0.999975 against 0.999979 here).
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "A maximum problem for matrices"
+    authors: ["V. Pták"]
+    id: "Linear Algebra and its Applications 28 (1979), 193-204"
+    type: "paper"
+    location: "https://doi.org/10.1016/0024-3795(79)90132-0"
+    relationship: "background"
+    note: >-
+      Identifies the extremal operator for max ||T^n|| over contractions with
+      a given spectral-radius bound, and for a given annihilating polynomial,
+      as a compression of the backward shift. No closed-form bound on ||T^n||
+      in terms of the eigenvalues is given; the bound formalized here is not
+      stated in the paper.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Functions of operators and the spectral radius"
+    authors: ["V. Pták", "N. J. Young"]
+    id: "Linear Algebra and its Applications 29 (1980), 357-392; Theorems 3 (Corollary), 5, 6, 7, 8 and (5.2)"
+    type: "paper"
+    location: "https://doi.org/10.1016/0024-3795(80)90250-5"
+    relationship: "background"
+    note: >-
+      The Corollary to Theorem 3 (p. 373) gives |A^n|_1 <= sum_j |l_j| (trace
+      norm), hence ||T^n|| <= n r; Theorem 5 (p. 375) bounds ||A^m|| in terms of
+      the roots of the characteristic polynomial. Theorem 6 bounds ||A^n||^2
+      for a contraction annihilated by a polynomial phi with zeros in the open
+      disk by 1 - (inf|phi| / sup|phi|)^2 on the unit circle; Theorem 7 is a
+      spectral-radius bound of the sharp order (1 - r)^(2n - 1); (5.2) gives
+      the extremal value as 1 - |V|^{-2} for a matrix V whose norm is not
+      evaluated in closed form; Theorem 8 (which coincides with Young 1979,
+      Theorem 4) estimates |V| through a factorization. The bound formalized
+      here is not stated in the paper. It is never larger than the bounds of
+      the Corollary to Theorem 3 and of Theorem 5 at m = n, since
+      1 - prod_{i,j}(1 - conj(l_i) l_j) <= (sum_j |l_j|)^2 (elementary; not
+      formalized here). On every sampled spectrum it was smaller than the
+      bound of Theorem 6, and smaller than Theorem 8 except on {a, 0, ..., 0},
+      where both are exact (numerical observation, not proved). Theorem 7 can
+      be smaller near the unit circle (n = 2, both eigenvalues 0.95: 0.999897
+      against 0.999910 here).
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Schwarz-Pick type inequalities from an operator theoretical point of view"
+    authors: ["Catalin Badea", "Axel Renard"]
+    id: "preprint (2024), HAL hal-04502803 (v2), arXiv:2405.01357"
+    type: "paper"
+    location: "https://hal.science/hal-04502803v2"
+    relationship: "background"
+    note: >-
+      Uses the model matrix of the compressed shift with prescribed spectrum
+      (Young's matrix, citing Ptak 1979 and Ptak-Young 1980) to prove
+      multi-point Schwarz-Pick inequalities. The power bound formalized here
+      is not stated in the paper.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4 (Mathlib/RingTheory/Norm/Transitivity.lean; Mathlib/Analysis/Matrix/Order.lean; Mathlib/RingTheory/Polynomial/Resultant/Basic.lean; Mathlib/LinearAlgebra/Matrix/Charpoly/Coeff.lean; Mathlib/LinearAlgebra/Vandermonde.lean; Mathlib/LinearAlgebra/Eigenspace/Basic.lean; Mathlib/Analysis/CStarAlgebra/Matrix.lean)"
+    relationship: "builds-on"
+    note: >-
+      What is consumed, at the pin 065356127b1d: Matrix.det_det
+      (Silvester's theorem on determinants of block matrices with commuting
+      blocks), used for the Kronecker determinant; the Schur product theorem
+      Matrix.PosSemidef.hadamard; the spectral theorem for Hermitian
+      matrices; Polynomial.resultant with resultant_eq_zero_iff and
+      resultant_map_map, used to show that a generic perturbation has a
+      separable characteristic polynomial; Matrix.charpolyRev and
+      Matrix.reverse_charpoly; linear independence of eigenvectors for
+      distinct eigenvalues; det_vandermonde and det_projVandermonde;
+      Matrix.toEuclideanCLM for the operator norm. The Cauchy determinant
+      det[1/(1 - a_i b_j)] was not found in Mathlib at this pin and is
+      proved here. No search for earlier formalizations of the power bound
+      in other libraries was performed.
+
+status:
+  scope: >-
+    Formalized, seven compared theorems, hypotheses inline. (1)
+    norm_pow_sq_le_det_kron - every n x n complex matrix T with
+    ||toEuclideanCLM T|| <= 1 has ||T^n||^2 <= 1 - Re det(1 - conj(T) (x) T).
+    (2) norm_pow_sq_le_eigenvalues - the same bound as
+    1 - Re prod_{i,j} (1 - conj(mu i) mu j) for every enumeration mu of the
+    roots of T.charpoly with multiplicity. (3) det_kron_eq_prod_eigenvalues -
+    det(1 - conj(T) (x) T) equals that product. (4)
+    exists_eigenvalue_enumeration - such an enumeration exists. (5)
+    weightedShift_sharp - for n >= 2 and |a| <= 1 the weighted shift has
+    norm 1, characteristic polynomial X^(n-1) (X - a), ||T^n|| = |a|, and
+    equality in (2) for every enumeration of its eigenvalues. (6)
+    norm_pow_le_mul_of_roots - ||T^n|| <= n r when every root of T.charpoly
+    has modulus <= r. (7) det_cauchy - the Cauchy determinant over any
+    field. Statements (1)-(4) and (6) hold for every n, including n = 0 and
+    n = 1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Anthropic Claude (Opus-class, 2026)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted proof drafting and error-loop iteration against lake
+        build under the author's direction. The proof was first developed
+        against Lean 4.31.0 and Mathlib fabf563a and then ported to the pin of
+        this package (Lean 4.35.0-rc2, Mathlib 065356127b1d). The port needed
+        only renamed or deprecated library lemmas (Finset.prod_le_one with
+        two hypotheses became prod_le_one0, prod_le_prod became
+        prod_le_prod0, if_pos/if_neg/dif_pos/dif_neg became
+        ite_eq_left/ite_eq_right/dite_eq_left/dite_eq_right, and one
+        deprecated inequality was replaced by its proof); no statement was
+        changed. Every compared declaration was axiom-audited (#print axioms:
+        propext, Classical.choice, Quot.sound).
+      cost:
+        wall_time: "one day, 2026-11-29"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Statements fixed first. The distinct-eigenvalue case was closed
+        first (Cauchy determinant, Gramian Loewner bound, Schur product), then
+        the general case by perturbation and continuity, then the eigenvalue
+        form through the Kronecker determinant, then the comparison surface.
+        A separate AI-assisted reading of the four sources was used for the
+        attribution in the README.
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: >-
+        Author-directed target selection, statement design and framing;
+        acceptance by the author.
+
+fidelity:
+  divergences: >-
+    (a) THE NORM. ||T|| is the operator norm of Matrix.toEuclideanCLM T on
+    EuclideanSpace C (Fin n), i.e. the norm induced by the Euclidean norm on
+    C^n. (b) EIGENVALUES WITH MULTIPLICITY. These are the multiset
+    T.charpoly.roots; an enumeration is a map mu : Fin n -> C with
+    Multiset.map mu univ.val = T.charpoly.roots. The product over (i, j) does
+    not depend on the enumeration. (c) THE REAL PART. The determinant and
+    the product are complex-valued in Lean, so the bound is written with
+    their real part. The product is in fact real, since the (i, j) and
+    (j, i) factors are complex conjugates; for eigenvalues in the closed
+    unit disk it is a nonnegative real (module lemma prodP_nonneg, not
+    compared). (d) THE KRONECKER PRODUCT. conj(T) (x) T is
+    Matrix.kroneckerMap (fun x y => x * y) (T.map star) T, indexed by
+    Fin n x Fin n. (e) THE WEIGHTED SHIFT. weightedShift n a is defined in
+    the Challenge, 0-indexed: e_k -> e_{k+1} for k + 2 < n,
+    e_{n-2} -> sqrt(1 - |a|^2) e_{n-1}, e_{n-1} -> a e_{n-1}. It is used
+    only for n >= 2. Statement (5) records its characteristic polynomial,
+    so the spectrum {a, 0, ..., 0} is explicit. (f) THE RADIUS. In (6), r
+    is any real upper bound for the moduli of the roots of T.charpoly; it
+    is not linked to Mathlib's spectralRadius. (g) THE CAUCHY DETERMINANT.
+    prod_{i<j} is written prod_i prod_{j in Ioi i}; the hypothesis
+    1 - a_i b_j != 0 is the only one, and no injectivity is assumed (both
+    sides vanish when two a's or two b's coincide).
+  notes: >-
+    The proof modules carry the full development: ContractionPowers (Cauchy
+    determinant; the abstract Loewner lemma 0 < W <= G implies
+    W >= (det W / det G) G; the Vandermonde Gramian W against the Cauchy
+    Gramian G, W - P G >= 0 for distinct nodes in the open disk; the bound
+    for diagonalizable contractions with distinct eigenvalues; the
+    equality examples and the characteristic polynomial of the weighted
+    shift) and ContractionPowersGeneral (perturbation and continuity; the
+    Kronecker determinant in eigenvalue form via Matrix.det_det; the
+    corollary ||T^n|| <= n r). Those module theorems are not separately
+    compared.
+
+review:
+  status: "unreviewed"
+  reviewers: []
+  notes: >-
+    Self-assessed by the author. The source attributions rest on an
+    AI-assisted reading of the four papers listed under sources. BUILD.txt
+    records the exact technical verification performed. No independent
+    human peer review, journal acceptance, or Palomar endorsement is
+    implied.
+
+alignment:
+  namespace: "ContractionPowerBound"
+  statements:
+    - source: "the explicit bound, determinant form (new to our knowledge; derivable from Young 1979, (21), (22), (25), (28))"
+      lean: "ContractionPowerBound.norm_pow_sq_le_det_kron"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Every contraction T on C^n: ||T^n||^2 <= 1 - Re det(1 - conj(T) (x) T).
+        Proved in ContractionPowersGeneral (corollaryB_general): with
+        E = diag(0, ..., n-1), the resultant of the characteristic polynomial
+        of E + sT and its derivative is a nonzero polynomial in s, so
+        T_t = (1 + t||E||)^{-1}(T + tE) is, for small t > 0, a contraction with
+        distinct eigenvalues; the distinct-eigenvalue bound applies to T_t and
+        both sides are continuous as t -> 0+.
+    - source: "the explicit bound, eigenvalue form"
+      lean: "ContractionPowerBound.norm_pow_sq_le_eigenvalues"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        ||T^n||^2 <= 1 - Re prod_{i,j} (1 - conj(mu i) mu j) for every
+        enumeration mu of the eigenvalues with algebraic multiplicity; from (1)
+        and (3).
+    - source: "the Kronecker determinant in eigenvalue form"
+      lean: "ContractionPowerBound.det_kron_eq_prod_eigenvalues"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        det(1 - conj(T) (x) T) = prod_{i,j} (1 - conj(mu i) mu j). Through
+        Matrix.det_det, det(1 - A (x) B) = det(charpolyRev A evaluated at B),
+        and charpolyRev A = prod (1 - alpha X) over the roots alpha of
+        A.charpoly; the roots of charpoly(conj T) are the conjugates of those
+        of charpoly T.
+    - source: "existence of an enumeration of the eigenvalues with multiplicity"
+      lean: "ContractionPowerBound.exists_eigenvalue_enumeration"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        T.charpoly.roots has n elements over C (algebraic closure), so it is
+        the image of univ under some mu : Fin n -> C. Makes (2), (3) and (5)
+        non-vacuous.
+    - source: "sharpness: attainment on the spectra {a, 0, ..., 0}"
+      lean: "ContractionPowerBound.weightedShift_sharp"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For n >= 2 and |a| <= 1: ||weightedShift n a|| = 1, its characteristic
+        polynomial is X^(n-1) (X - a), ||T^n|| = |a|, and ||T^n||^2 equals
+        1 - Re prod_{i,j} (1 - conj(mu i) mu j) = |a|^2 for every enumeration
+        mu of its eigenvalues. The matrix is lower triangular with diagonal
+        (0, ..., 0, a); T^n maps every vector to a multiple of e_{n-1}.
+    - source: "corollary; follows from Ptak-Young 1980, Corollary to Theorem 3 (p. 373); n sharp as r -> 0 (Young 1979, Corollary to Theorem 1)"
+      lean: "ContractionPowerBound.norm_pow_le_mul_of_roots"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        ||T^n|| <= n r for a contraction whose eigenvalues have modulus <= r.
+        From (2): the product is a nonnegative real at least (1 - r^2)^(n^2),
+        and Bernoulli's inequality. No novelty is claimed for this corollary.
+    - source: "the Cauchy determinant (classical)"
+      lean: "ContractionPowerBound.det_cauchy"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Over any field, det[1/(1 - a_i b_j)] =
+        prod_{i<j} (a_j - a_i)(b_j - b_i) / prod_{i,j} (1 - a_i b_j). A
+        supporting result: it gives det W = P det G for the Vandermonde and
+        Cauchy Gramians. Proved via the coefficient matrix of the polynomials
+        prod_{k != j} (X - b_k) against the Vandermonde and reversed
+        Vandermonde matrices.
+
+acknowledgements: >-
+  Built on Mathlib and the Lean 4 toolchain, with particular thanks to the
+  authors of Mathlib's matrix analysis (positive semidefinite matrices, the
+  Schur product theorem, the spectral theorem, block determinants),
+  characteristic polynomial, resultant and Vandermonde developments; thanks to
+  the leanprover community. The development used Anthropic Claude in Claude
+  Code, under the author's direction.

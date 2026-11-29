@@ -1,0 +1,18 @@
+{
+ "challenge_module": "Challenge",
+ "solution_module": "Solution",
+ "theorem_names": [
+  "ContractionPowerBound.norm_pow_sq_le_det_kron",
+  "ContractionPowerBound.norm_pow_sq_le_eigenvalues",
+  "ContractionPowerBound.det_kron_eq_prod_eigenvalues",
+  "ContractionPowerBound.exists_eigenvalue_enumeration",
+  "ContractionPowerBound.weightedShift_sharp",
+  "ContractionPowerBound.norm_pow_le_mul_of_roots",
+  "ContractionPowerBound.det_cauchy"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ]
+}
