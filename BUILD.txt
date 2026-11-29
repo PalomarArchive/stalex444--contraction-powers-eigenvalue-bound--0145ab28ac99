@@ -80,7 +80,7 @@ FILES (sha256  lines  name) — BUILD.txt excluded to avoid self-reference
   788a91f6b28c69a72b77039cdf382e75dd2b871b3f020890cf967d23e3081962    172  README.md
   163e266dbb505acc700a6a18649c5000c2b98d1164483c28758a01347a7bdb91    112  Solution.lean
   4b7a626187361121ab875aa4b2473c10669b3ad51f16fd4b3e524e7fc6ad77d7     18  comparator.json
-  d5f2f2df0e470aa370afa7ee752d122601b487a4bb7bfd431beda2cb395c3864    315  formalization.yaml
+  adda27ef58eb917424dc6820668bc04d642bb75c9f7336b601084a1e6f5b58d1    320  formalization.yaml
   0b3d6d141b2adf3b8383768152c5eddb6c65f31d43723493570172add3814a1d    116  lake-manifest.json
   99bfc209c76a7b4297cafc645f87e7c0af70ac134df9cdbbbab6582028399a0a     19  lakefile.toml
   8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a      1  lean-toolchain
