@@ -20,7 +20,7 @@ jobs:
       repository: ${{ github.repository }}
       commit: ${{ inputs.commit || github.sha }}
       pipeline_commit: 046554302064b2c83c2b924bea6db87fc5900c68
-      request_id: contrpoweig
+      request_id: contrpowbnd1
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
